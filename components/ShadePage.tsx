@@ -109,7 +109,12 @@ export function ShadePage({ brand, code }: Props) {
             <div>
               <dt className="text-[var(--muted)]">Hex</dt>
               <dd className="font-mono">
-                <Link href={`/hex/${hexSlug}`} className="underline underline-offset-4">
+                <Link
+                  href={`/hex/${hexSlug}`}
+                  rel="nofollow"
+                  prefetch={false}
+                  className="underline underline-offset-4"
+                >
                   {shade.hex}
                 </Link>
               </dd>

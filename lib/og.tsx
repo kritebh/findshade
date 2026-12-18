@@ -51,6 +51,15 @@ export function renderPaintOg({
         </div>
       </div>
     ),
-    { width: 1200, height: 630 },
+    {
+      width: 1200,
+      height: 630,
+      headers: {
+        // Default is max-age only (browser cache). s-maxage lets Vercel's CDN
+        // keep the image so repeat fetches don't re-run the function.
+        "cache-control":
+          "public, immutable, no-transform, max-age=31536000, s-maxage=31536000",
+      },
+    },
   );
 }

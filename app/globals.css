@@ -32,3 +32,20 @@ body {
 .font-serif {
   font-family: var(--font-serif), ui-serif, Georgia, serif;
 }
+
+/* Shade chip: short class names because the brand catalogue renders ~2,300 of
+   them, and the long utility strings were ~half of the page's HTML. */
+@layer components {
+  .chip {
+    @apply flex items-center gap-3 rounded-2xl border border-transparent p-2 transition-transform duration-200 hover:-translate-y-0.5 hover:border-[var(--line)] hover:bg-white/90;
+  }
+  .chip-sw {
+    @apply h-12 w-12 shrink-0 rounded-xl border border-black/5;
+  }
+  .chip-name {
+    @apply block truncate text-sm text-[var(--ink)];
+  }
+  .chip-code {
+    @apply block font-mono text-[11px] text-[var(--muted)];
+  }
+}

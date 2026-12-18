@@ -1,8 +1,8 @@
-import { BrandShadeGrid } from "@/components/BrandShadeGrid";
+import { BrandShadeGrid, type SlimFamilyGroup } from "@/components/BrandShadeGrid";
 import { JsonLd } from "@/components/JsonLd";
 import { familyGroups, getBrand } from "@/lib/catalog";
 import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/lib/site";
-import type { BrandId } from "@/lib/types";
+import type { BrandId, SlimShade } from "@/lib/types";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -27,6 +27,19 @@ export function brandMetadata(brand: BrandId): Metadata {
 export function BrandIndexPage({ brand }: { brand: BrandId }) {
   const meta = getBrand(brand);
   const groups = familyGroups(brand);
+  // Send the client grid only what it renders/ranks: the full Shade objects
+  // (source URLs, RGB, undertone, ...) doubled the page weight.
+  const slimGroups: SlimFamilyGroup[] = groups.map(([family, shades]) => [
+    family,
+    shades[0]?.familyLabel ?? family,
+    shades.map(({ slug, code, name, hex, lab }) => ({
+      slug,
+      code,
+      name,
+      hex,
+      lab: lab.map((v) => Math.round(v * 100) / 100) as SlimShade["lab"],
+    })),
+  ]);
 
   return (
     <div className="mx-auto w-full max-w-6xl px-5 py-12">
@@ -62,7 +75,7 @@ export function BrandIndexPage({ brand }: { brand: BrandId }) {
         ))}
       </div>
       <div className="mt-10">
-        <BrandShadeGrid brand={brand} groups={groups} />
+        <BrandShadeGrid brand={brand} groups={slimGroups} />
       </div>
     </div>
   );

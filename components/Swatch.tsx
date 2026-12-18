@@ -109,15 +109,12 @@ export function ShadeChip({
     <Link
       href={href}
       title={title}
-      className="group flex items-center gap-3 rounded-2xl border border-transparent p-2 transition-transform duration-200 hover:-translate-y-0.5 hover:border-[var(--line)] hover:bg-white/90"
+      className="chip"
     >
-      <span
-        className="h-12 w-12 shrink-0 rounded-xl border border-black/5"
-        style={{ backgroundColor: hex }}
-      />
+      <span className="chip-sw" style={{ backgroundColor: hex }} />
       <span className="min-w-0">
-        <span className="block truncate text-sm text-[var(--ink)]">{name}</span>
-        <span className="block font-mono text-[11px] text-[var(--muted)]">
+        <span className="chip-name">{name}</span>
+        <span className="chip-code">
           {code}
           {note ? ` · ${note}` : ""}
         </span>

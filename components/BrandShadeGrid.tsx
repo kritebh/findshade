@@ -2,22 +2,28 @@
 
 import { useMemo, useState } from "react";
 import { matchQuality, normalizeHex, rankShades } from "@/lib/color";
-import type { Shade } from "@/lib/types";
+import type { BrandId, SlimShade } from "@/lib/types";
 import { ShadeChip } from "./Swatch";
+
+/** [family id, family label, shades] */
+export type SlimFamilyGroup = [string, string, SlimShade[]];
 
 export function BrandShadeGrid({
   brand,
   groups,
 }: {
-  brand: Shade["brand"];
-  groups: [string, Shade[]][];
+  brand: BrandId;
+  groups: SlimFamilyGroup[];
 }) {
   const [query, setQuery] = useState("");
   const needle = query.trim();
   const hexQuery = normalizeHex(needle);
   const allShades = useMemo(
-    () => groups.flatMap(([, shades]) => shades),
-    [groups],
+    () =>
+      groups.flatMap(([, , shades]) =>
+        shades.map((shade) => ({ ...shade, brand })),
+      ),
+    [brand, groups],
   );
   const total = allShades.length;
 
@@ -25,16 +31,16 @@ export function BrandShadeGrid({
     if (!needle || hexQuery) return groups;
     const q = needle.toLowerCase();
     return groups
-      .map(([family, shades]) => {
+      .map(([family, label, shades]) => {
         const next = shades.filter(
           (shade) =>
             shade.name.toLowerCase().includes(q) ||
             shade.code.toLowerCase().includes(q) ||
             shade.hex.toLowerCase().includes(q),
         );
-        return [family, next] as [string, Shade[]];
+        return [family, label, next] as SlimFamilyGroup;
       })
-      .filter(([, shades]) => shades.length > 0);
+      .filter(([, , shades]) => shades.length > 0);
   }, [groups, hexQuery, needle]);
 
   const hexMatches = useMemo(() => {
@@ -43,7 +49,7 @@ export function BrandShadeGrid({
   }, [allShades, hexQuery]);
   const shownCount = hexQuery
     ? hexMatches.length
-    : textFiltered.reduce((sum, [, shades]) => sum + shades.length, 0);
+    : textFiltered.reduce((sum, [, , shades]) => sum + shades.length, 0);
 
   return (
     <div className="space-y-10">
@@ -85,11 +91,11 @@ export function BrandShadeGrid({
           </div>
         </section>
       ) : (
-        textFiltered.map(([family, shades]) => (
+        textFiltered.map(([family, label, shades]) => (
           <section key={family} id={family} className="scroll-mt-28">
             <div className="mb-4 flex items-baseline justify-between gap-4">
               <h2 className="font-serif text-2xl capitalize text-[var(--ink)]">
-                {shades[0]?.familyLabel ?? family}
+                {label}
               </h2>
               <p className="text-sm text-[var(--muted)]">
                 {shades.length} shades

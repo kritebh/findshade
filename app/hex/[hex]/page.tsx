@@ -2,7 +2,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { MatchColumns } from "@/components/MatchColumns";
 import { findExactHex } from "@/lib/catalog";
 import { normalizeHex } from "@/lib/color";
-import { matchHex } from "@/lib/server-match";
+import { matchHex } from "@/lib/hex-match";
 import { SITE_NAME, absoluteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -32,6 +32,9 @@ export async function generateMetadata({
   return {
     title,
     description,
+    // ~16.7M possible URLs: keep them out of search indexes so crawlers
+    // don't generate an ISR page (function run + cache write) for each one.
+    robots: { index: false, follow: true },
     alternates: { canonical: `/hex/${normalized.slice(1).toLowerCase()}` },
     openGraph: {
       title,

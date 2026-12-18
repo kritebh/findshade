@@ -20,6 +20,12 @@ export type Shade = {
   undertone?: string;
 };
 
+/** Fields needed to rank a shade by colour distance. */
+export type RankableShade = Pick<Shade, "brand" | "slug" | "code" | "name" | "hex" | "lab">;
+
+/** Minimal shade sent to the brand catalogue grid (keeps the page payload small). */
+export type SlimShade = Pick<Shade, "slug" | "code" | "name" | "hex" | "lab">;
+
 export type MatchRef = {
   brand: BrandId;
   slug: string;

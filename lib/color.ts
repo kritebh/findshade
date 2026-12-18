@@ -1,4 +1,4 @@
-import type { MatchQuality, MatchRef, RankedMatch, Shade } from "./types";
+import type { MatchQuality, MatchRef, RankableShade, RankedMatch } from "./types";
 
 const D65 = { x: 0.95047, y: 1, z: 1.08883 };
 
@@ -160,7 +160,7 @@ export function contrastText(hex: string) {
 
 export function rankShades(
   hex: string,
-  shades: Shade[],
+  shades: RankableShade[],
   limit = 5,
 ): RankedMatch[] {
   const lab = hexToLab(hex);
